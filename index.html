@@ -1,0 +1,367 @@
+<html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Astronumerología — Calculadora Numerológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<style>@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style></head>
+<body>
+
+
+
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <!-- H1: Título principal de la página — edítalo aquí -->
+    <h1>Calculadora Numerológica</h1>
+
+    <!-- P: Texto principal debajo del H1 (clase "lead") — edítalo aquí -->
+    <p class="lead">Ingresa tu nombre completo y tu fecha de nacimiento. Obtendrás tus números principales, tu pináculo y las etapas de vida.</p>
+
+    <form id="calcForm" class="form" autocomplete="off">
+      <div class="field">
+        <input id="fullName" type="text" placeholder="Nombres y apellidos" required="">
+      </div>
+
+      <div class="field field-date">
+        <input id="birthDate" type="date" required="">
+      </div>
+
+      <button class="btn btn-primary" id="doCalc" type="submit"><i>▸</i> Calcular</button>
+      <button class="btn btn-ghost" id="doReset" type="button" title="Limpiar" aria-label="Limpiar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false" focusable="false">
+          <title>Limpiar</title>
+          <path d="M3 6h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 6v12a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 3h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="calculadora">
+
+  <!-- Intro -->
+  <section id="intro" class="card">
+    <div class="introBox">
+      <div class="introTitle">Conoce más sobre tus números</div>
+      <p class="lead introLead">Descubre en segundos tu número de destino, alma y año personal, junto con una guía práctica para ser aplicada.</p>
+    </div>
+  </section>
+
+  <!-- Visible heading for the section that stays until user calculates -->
+  <div id="preMain3" class="wrap hidden" style="max-width:1100px;margin:0 auto;padding:0 16px">
+    <div style="margin:28px 0 0;">
+      <div class="card" style="border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+        <!-- H2: Encabezado visible previo a las tarjetas "Tus 3 números clave" — edítalo aquí -->
+        <h2 style="margin:0;font-size:20px">Tus 3 números clave</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 números clave (hidden until calcular) -->
+  <section id="main3" class="card hidden" style="animation: 0.6s ease-out 0s 1 normal none running fade;">
+    <div class="title-row">
+      <!-- H2: Sección "Tus 3 números clave" — edítalo aquí -->
+      <h2>Tus 3 números clave</h2>
+
+    </div>
+    <div class="main3" id="main3Cards">
+    <article class="numCard" aria-label="Mi Esencia (Alma)">
+      <div class="big">4</div>
+      <div class="subtitle">Mi Esencia (Alma)</div>
+      <p><b>B: Esencia (día de nacimiento)</b><br>(4) El Constructor: Orden y disciplina.</p>
+    </article>
+    <article class="numCard" aria-label="Mi Karma Pendiente (A)">
+      <div class="big">1</div>
+      <div class="subtitle">Mi Karma Pendiente (A)</div>
+      <p><b>A: Karma (mes de nacimiento)</b><br>Karma de liderazgo mal usado o negado; se busca desarrollar independencia.</p>
+    </article>
+    <article class="numCard" aria-label="Mi Talento (C)">
+      <div class="big">2</div>
+      <div class="subtitle">Mi Talento (C)</div>
+      <p><b>C: Talento (año de nacimiento)</b><br>2 → Sensibilidad y cooperación.</p>
+    </article></div>
+  </section>
+
+  <!-- 7 principales (hidden until calcular) -->
+  <section id="seven" class="card hidden" style="animation: 0.6s ease-out 0s 1 normal none running fade;">
+    <div class="title-row">
+      <!-- H2: Sección "Tus numero principales" (7 principales) — edítalo aquí -->
+      <h2>Tus numero principales</h2>
+
+    </div>
+
+    <div class="chips" id="chipsRow">
+    <div class="chip" data-idx="0">
+      <span class="v">0</span><span>Alma (nombre)</span>
+    </div>
+    <div class="chip" data-idx="1">
+      <span class="v">5</span><span>Año Personal</span>
+    </div>
+    <div class="chip" data-idx="2">
+      <span class="v">9</span><span>Año Universal</span>
+    </div>
+    <div class="chip" data-idx="3">
+      <span class="v">7</span><span>Personalidad (A+B+C)</span>
+    </div></div>
+
+    <div id="accordion" class="pad">
+    <details id="d-0">
+      <summary><b>Alma (nombre) · 0</b><span>▾</span></summary>
+      <div class="desc"></div>
+    </details>
+  
+    <details id="d-1">
+      <summary><b>Año Personal · 5</b><span>▾</span></summary>
+      <div class="desc">Cambio y libertad.</div>
+    </details>
+  
+    <details id="d-2">
+      <summary><b>Año Universal · 9</b><span>▾</span></summary>
+      <div class="desc">Cierre de ciclos y servicio.</div>
+    </details>
+  
+    <details id="d-3">
+      <summary><b>Personalidad (A+B+C) · 7</b><span>▾</span></summary>
+      <div class="desc">La suma de A+B+C mostrará tu máscara/primera impresión.</div>
+    </details>
+  </div>
+  </section>
+
+  <!-- MAPA (hidden until calcular) -->
+  <section id="mapa" class="card hidden" style="animation: 0.6s ease-out 0s 1 normal none running fade;">
+    <div class="title-row">
+      <!-- H2: Sección "Mapa Numerológico (Pináculo)" — edítalo aquí -->
+      <h2>Mapa Numerológico (Pináculo)</h2>
+
+    </div>
+
+    <div class="mapGrid" id="mapGrid">
+      <!-- lienzo -->
+      <div class="canvasWrap" id="canvasWrap">
+        <img class="watermark" src="https://astronumerologia.com/wp-content/uploads/2025/08/astro-logo-2-C4-1-290x121.png" width="140" height="58" alt="Astronumerología">
+        <svg id="pinaculoSvg" viewBox="0 0 700 720" width="100%" role="img" aria-label="Mapa numerológico" height="720"><g stroke="var(--stroke)" stroke-width="3" fill="none"><line x1="110" y1="330" x2="350" y2="330"></line><line x1="350" y1="330" x2="580" y2="330"></line><line x1="580" y1="330" x2="700" y2="330"></line><line x1="110" y1="330" x2="230" y2="250"></line><line x1="230" y1="250" x2="350" y2="330"></line><line x1="350" y1="330" x2="470" y2="250"></line><line x1="470" y1="250" x2="580" y2="330"></line><line x1="230" y1="250" x2="350" y2="150"></line><line x1="350" y1="150" x2="470" y2="250"></line><line x1="110" y1="330" x2="350" y2="40"></line><line x1="350" y1="40" x2="580" y2="330"></line><line x1="350" y1="40" x2="610" y2="200"></line><line x1="610" y1="200" x2="700" y2="330"></line><line x1="110" y1="330" x2="240" y2="420"></line><line x1="350" y1="330" x2="240" y2="420"></line><line x1="350" y1="330" x2="460" y2="420"></line><line x1="580" y1="330" x2="460" y2="420"></line><line x1="240" y1="420" x2="350" y2="520"></line><line x1="460" y1="420" x2="350" y2="520"></line></g><g><g class="node" data-key="A"><circle cx="110" cy="330" r="30" fill="var(--violet)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="110" y="335" text-anchor="middle" font-size="16px" font-weight="800">1</text><text x="110" y="374" text-anchor="middle" font-size="12px" fill="#6b7280">A</text></g><g class="node" data-key="B"><circle cx="350" cy="330" r="30" fill="var(--violet)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="335" text-anchor="middle" font-size="16px" font-weight="800">4</text><text x="350" y="374" text-anchor="middle" font-size="12px" fill="#6b7280">B</text></g><g class="node" data-key="C"><circle cx="580" cy="330" r="30" fill="var(--violet)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="580" y="335" text-anchor="middle" font-size="16px" font-weight="800">2</text><text x="580" y="374" text-anchor="middle" font-size="12px" fill="#6b7280">C</text></g><g class="node" data-key="D"><circle cx="700" cy="330" r="30" fill="var(--violet)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="700" y="335" text-anchor="middle" font-size="16px" font-weight="800">7</text><text x="700" y="374" text-anchor="middle" font-size="12px" fill="#6b7280">D</text></g><g class="node" data-key="E"><circle cx="230" cy="250" r="30" fill="var(--lime)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="230" y="255" text-anchor="middle" font-size="16px" font-weight="800">5</text><text x="230" y="294" text-anchor="middle" font-size="12px" fill="#6b7280">E</text></g><g class="node" data-key="F"><circle cx="470" cy="250" r="30" fill="var(--lime)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="470" y="255" text-anchor="middle" font-size="16px" font-weight="800">6</text><text x="470" y="294" text-anchor="middle" font-size="12px" fill="#6b7280">F</text></g><g class="node" data-key="G"><circle cx="350" cy="150" r="30" fill="var(--lime)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="155" text-anchor="middle" font-size="16px" font-weight="800">11</text><text x="350" y="194" text-anchor="middle" font-size="12px" fill="#6b7280">G</text></g><g class="node" data-key="H"><circle cx="350" cy="40" r="30" fill="var(--lime)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="45" text-anchor="middle" font-size="16px" font-weight="800">3</text><text x="350" y="84" text-anchor="middle" font-size="12px" fill="#6b7280">H</text></g><g class="node" data-key="I"><circle cx="350" cy="240" r="30" fill="var(--sun)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="245" text-anchor="middle" font-size="16px" font-weight="800">22</text><text x="350" y="284" text-anchor="middle" font-size="12px" fill="#6b7280">I</text></g><g class="node" data-key="J"><circle cx="610" cy="200" r="30" fill="var(--lav)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="610" y="205" text-anchor="middle" font-size="16px" font-weight="800">1</text><text x="610" y="244" text-anchor="middle" font-size="12px" fill="#6b7280">J</text></g><g class="node" data-key="K"><circle cx="240" cy="420" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="240" y="425" text-anchor="middle" font-size="14px" font-weight="800">3</text><text x="240" y="460" text-anchor="middle" font-size="12px" fill="#6b7280">K</text></g><g class="node" data-key="L"><circle cx="460" cy="420" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="460" y="425" text-anchor="middle" font-size="14px" font-weight="800">2</text><text x="460" y="460" text-anchor="middle" font-size="12px" fill="#6b7280">L</text></g><g class="node" data-key="M"><circle cx="350" cy="520" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="525" text-anchor="middle" font-size="14px" font-weight="800">1</text><text x="350" y="560" text-anchor="middle" font-size="12px" fill="#6b7280">M</text></g><g class="node" data-key="N"><circle cx="350" cy="620" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="625" text-anchor="middle" font-size="14px" font-weight="800">1</text><text x="350" y="660" text-anchor="middle" font-size="12px" fill="#6b7280">N</text></g><g class="node" data-key="O"><circle cx="350" cy="420" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="425" text-anchor="middle" font-size="14px" font-weight="800">6</text><text x="350" y="460" text-anchor="middle" font-size="12px" fill="#6b7280">O</text></g><g class="node" data-key="P"><circle cx="220" cy="580" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="220" y="585" text-anchor="middle" font-size="14px" font-weight="800">4</text><text x="220" y="620" text-anchor="middle" font-size="12px" fill="#6b7280">P</text></g><g class="node" data-key="Q"><circle cx="280" cy="700" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="280" y="705" text-anchor="middle" font-size="14px" font-weight="800">4</text><text x="280" y="740" text-anchor="middle" font-size="12px" fill="#6b7280">Q</text></g><g class="node" data-key="R"><circle cx="350" cy="700" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="350" y="705" text-anchor="middle" font-size="14px" font-weight="800">3</text><text x="350" y="740" text-anchor="middle" font-size="12px" fill="#6b7280">R</text></g><g class="node" data-key="S"><circle cx="440" cy="700" r="26" fill="var(--red)" stroke="#5B21B6" stroke-width="2.5"></circle><text x="440" y="705" text-anchor="middle" font-size="14px" font-weight="800">7</text><text x="440" y="740" text-anchor="middle" font-size="12px" fill="#6b7280">S</text></g></g></svg>
+
+        <div class="legend">
+          * Sumas teosóficas manteniendo 11/22. La banda inferior (K–S) puede variar según la escuela.
+        </div>
+
+        <div class="nodeDesc card pad" id="nodeDesc">Selecciona un nodo del gráfico o un ítem de la lista para ver su descripción aquí.</div>
+
+        <div class="fs-bar">
+          <button class="fs-btn" id="fsToggle" aria-label="Pantalla completa" title="Pantalla completa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:8px">
+              <path d="M3 9V3h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 15v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 3h-6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 21v-6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="fs-label">Pantalla completa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- lista -->
+      <aside class="mapList" id="mapList">
+        <div class="mapListScroller" id="listScroller">
+          <div class="mapListHeader">Base del Pináculo</div>
+          <div id="groupBase">
+    <div class="mItem" data-key="A">
+      <span class="mTag">A</span>
+      <div class="mTitle">A. Karma Pendiente</div>
+      <div class="mVal">Valor: 1</div>
+    </div>
+    <div class="mItem" data-key="B">
+      <span class="mTag">B</span>
+      <div class="mTitle">B. Mi Esencia</div>
+      <div class="mVal">Valor: 4</div>
+    </div>
+    <div class="mItem" data-key="C">
+      <span class="mTag">C</span>
+      <div class="mTitle">C. Talento</div>
+      <div class="mVal">Valor: 2</div>
+    </div>
+    <div class="mItem" data-key="D">
+      <span class="mTag">D</span>
+      <div class="mTitle">D. Personalidad</div>
+      <div class="mVal">Valor: 7</div>
+    </div></div>
+
+          <div class="mapListHeader">Etapas de Vida</div>
+          <div id="groupStages">
+    <div class="mItem" data-key="E">
+      <span class="mTag">E</span>
+      <div class="mTitle">E. Primera Etapa</div>
+      <div class="mVal">Valor: 5</div>
+    </div>
+    <div class="mItem" data-key="F">
+      <span class="mTag">F</span>
+      <div class="mTitle">F. Segunda Etapa</div>
+      <div class="mVal">Valor: 6</div>
+    </div>
+    <div class="mItem" data-key="G">
+      <span class="mTag">G</span>
+      <div class="mTitle">G. Tercera Etapa</div>
+      <div class="mVal">Valor: 11</div>
+    </div>
+    <div class="mItem" data-key="H">
+      <span class="mTag">H</span>
+      <div class="mTitle">H. Cuarta Etapa (Destino)</div>
+      <div class="mVal">Valor: 3</div>
+    </div></div>
+
+          <div class="mapListHeader">Inconsciente y Subconsciente</div>
+          <div id="groupIOJ">
+    <div class="mItem" data-key="I">
+      <span class="mTag">I</span>
+      <div class="mTitle">I. Subconsciente Positivo</div>
+      <div class="mVal">Valor: 22</div>
+    </div>
+    <div class="mItem" data-key="O">
+      <span class="mTag">O</span>
+      <div class="mTitle">O. Subconsciente Negativo</div>
+      <div class="mVal">Valor: 6</div>
+    </div>
+    <div class="mItem" data-key="J">
+      <span class="mTag">J</span>
+      <div class="mTitle">J. Inconsciente / Pareja ideal</div>
+      <div class="mVal">Valor: 1</div>
+    </div></div>
+
+          <div class="mapListHeader">Vibraciones Negativas</div>
+          <div id="groupPT">
+    <div class="mItem" data-key="P">
+      <span class="mTag">P</span>
+      <div class="mTitle">P. Sombra</div>
+      <div class="mVal">Valor: 4</div>
+    </div>
+    <div class="mItem" data-key="T">
+      <span class="mTag">T</span>
+      <div class="mTitle">T. Triplicidad</div>
+      <div class="mVal">Valor: —</div>
+    </div></div>
+
+          <div class="mapListHeader" style="display:none">Vibración Pendular</div>
+          <div id="groupWHeader" style="display:none"><div class="pad">W. Ausente</div></div>
+
+          <div class="mapListHeader">Número(s) ausente(s)</div>
+          <div id="groupW"><div class="pad">Ausentes: <b>8, 9</b></div></div>
+
+          <div class="mapListHeader">Bloqueos de Vida (Obstáculos)</div>
+          <div id="groupKLN">
+    <div class="mItem" data-key="K">
+      <span class="mTag">K</span>
+      <div class="mTitle">K. Bloqueo 1ª etapa</div>
+      <div class="mVal">Valor: 3</div>
+    </div>
+    <div class="mItem" data-key="L">
+      <span class="mTag">L</span>
+      <div class="mTitle">L. Bloqueo 2ª etapa</div>
+      <div class="mVal">Valor: 2</div>
+    </div>
+    <div class="mItem" data-key="M">
+      <span class="mTag">M</span>
+      <div class="mTitle">M. Bloqueo 3ª etapa</div>
+      <div class="mVal">Valor: 1</div>
+    </div>
+    <div class="mItem" data-key="N">
+      <span class="mTag">N</span>
+      <div class="mTitle">N. Bloqueo 4ª etapa</div>
+      <div class="mVal">Valor: 1</div>
+    </div></div>
+
+          <div class="mapListHeader">Ser Inferior</div>
+          <div id="groupQRS">
+    <div class="mItem" data-key="Q">
+      <span class="mTag">Q</span>
+      <div class="mTitle">Q. Herencia familiar</div>
+      <div class="mVal">Valor: 4</div>
+    </div>
+    <div class="mItem" data-key="R">
+      <span class="mTag">R</span>
+      <div class="mTitle">R. Aprendido</div>
+      <div class="mVal">Valor: 3</div>
+    </div>
+    <div class="mItem" data-key="S">
+      <span class="mTag">S</span>
+      <div class="mTitle">S. Último recurso</div>
+      <div class="mVal">Valor: 7</div>
+    </div></div>
+
+          
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ETAPAS (hidden until calcular) -->
+  <section id="stages" class="card hidden" style="animation: 0.6s ease-out 0s 1 normal none running fade;">
+    <div class="title-row">
+      <!-- H2: Sección "Etapas de Vida (Pináculos)" — edítalo aquí -->
+      <h2>Etapas de Vida (Pináculos)</h2>
+
+    </div>
+    <div class="stages" id="stagesRow">
+    <div class="stage active">
+      <div class="big">5</div>
+      <div><b>Edades:</b> 0–29<br><b>Años:</b> 2000–2029</div>
+      <p style="margin-top:6px">Cambio y libertad.</p>
+    </div>
+    <div class="stage ">
+      <div class="big">6</div>
+      <div><b>Edades:</b> 29–38<br><b>Años:</b> 2029–2038</div>
+      <p style="margin-top:6px">Responsabilidad y cuidado.</p>
+    </div>
+    <div class="stage ">
+      <div class="big">11</div>
+      <div><b>Edades:</b> 38–47<br><b>Años:</b> 2038–2047</div>
+      <p style="margin-top:6px">Intuición e inspiración.</p>
+    </div>
+    <div class="stage ">
+      <div class="big">3</div>
+      <div><b>Edades:</b> 47+<br><b>Años:</b> 2047+</div>
+      <p style="margin-top:6px">Creatividad y vida social.</p>
+    </div></div>
+
+    <div class="ctaBar">
+      <button class="btn-yellow" id="toPdf" title="Descargar PDF" aria-label="Descargar PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:8px">
+          <path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Descargar PDF
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Encabezado para impresión -->
+<header id="printHeader" class="print-header">
+  <div class="ph-left">
+    <img src="https://astronumerologia.com/wp-content/uploads/2025/08/astro-logo-2-C4-1-290x121.png" alt="Astronumerología">
+  </div>
+  <div class="ph-right">
+    <div class="ph-title">Informe Numerológico</div>
+    <div class="ph-meta"><b>Nombre:</b> <span id="phName">sdsdf</span></div>
+    <div class="ph-meta"><b>Fecha de nacimiento:</b> <span id="phBirth">13/10/2000</span></div>
+  </div>
+</header>
+
+<footer id="printFooter" class="print-footer">
+</footer>
+
+<script src="app.js"></script>
+
+
+
+</body></html>
